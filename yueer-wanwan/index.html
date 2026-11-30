@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>月儿弯弯 · 洁牙器 | 借一抹月光，洗净齿缝</title>
+<meta name="description" content="月儿弯弯 Crescent 洁牙器：0.6mm 弯月脉冲水柱，三档水压记忆，IPX7 全身防水，30 天续航。让每一次清洁，都像月光落进齿缝。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M72 8a42 42 0 1 0 0 84A34 34 0 1 1 72 8Z' fill='%23e9d7ad'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;500;600;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #070b1e;
+    --ink-2: #0c1230;
+    --ink-3: #131a3d;
+    --moon: #f6efdf;
+    --moon-dim: rgba(246, 239, 223, 0.64);
+    --moon-faint: rgba(246, 239, 223, 0.38);
+    --gold: #d9b87c;
+    --gold-bright: #f0d9a8;
+    --line: rgba(246, 239, 223, 0.13);
+    --line-strong: rgba(246, 239, 223, 0.24);
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --latin: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--ink);
+    color: var(--moon);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* 夜空底纹：多层径向渐变 + 细颗粒 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(1200px 700px at 78% -10%, rgba(78, 96, 178, 0.28), transparent 60%),
+      radial-gradient(900px 600px at 8% 12%, rgba(38, 48, 104, 0.35), transparent 62%),
+      radial-gradient(1000px 800px at 50% 110%, rgba(28, 36, 82, 0.5), transparent 65%),
+      linear-gradient(180deg, #080d22 0%, #070b1e 40%, #060919 100%);
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  .wrap { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+
+  /* ---------- 导航 ---------- */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition: background 0.5s var(--ease), border-color 0.5s var(--ease), backdrop-filter 0.5s;
+  }
+  .nav.scrolled {
+    background: rgba(7, 11, 30, 0.72);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand svg { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 0 10px rgba(233, 215, 173, 0.35)); }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-text b {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: 0.28em;
+    color: var(--moon);
+  }
+  .brand-text span {
+    font-family: var(--latin);
+    font-size: 0.64rem;
+    letter-spacing: 0.34em;
+    color: var(--moon-faint);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 38px; }
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    color: var(--moon-dim);
+    position: relative;
+    padding-block: 4px;
+    transition: color 0.35s;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  .nav-links a:hover { color: var(--moon); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    padding: 10px 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: 100px;
+    color: var(--moon);
+    transition: background 0.4s, border-color 0.4s, color 0.4s;
+  }
+  .nav-cta:hover { background: var(--moon); color: var(--ink); border-color: var(--moon); }
+
+  /* ---------- 按钮 ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-size: 0.92rem;
+    letter-spacing: 0.14em;
+    transition: transform 0.35s var(--ease), box-shadow 0.4s, background 0.4s, color 0.4s, border-color 0.4s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold) 55%, #b9975f);
+    color: #1a1408;
+    box-shadow: 0 10px 40px -12px rgba(217, 184, 124, 0.55);
+    font-weight: 500;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 50px -12px rgba(217, 184, 124, 0.7); }
+  .btn-ghost { border: 1px solid var(--line-strong); color: var(--moon); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 90px;
+    overflow: hidden;
+  }
+  .moon {
+    position: absolute;
+    top: -6vmin;
+    right: -4vmin;
+    width: min(62vmin, 640px);
+    height: auto;
+    opacity: 0.92;
+    pointer-events: none;
+    filter: drop-shadow(0 0 90px rgba(233, 215, 173, 0.28));
+    will-change: transform;
+  }
+  .hero-grid {
+    position: relative;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    margin-bottom: 34px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 44px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  h1.headline {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 5.8vw, 5rem);
+    line-height: 1.16;
+    letter-spacing: 0.03em;
+    color: var(--moon);
+  }
+  h1.headline .row { display: block; }
+  h1.headline em {
+    font-family: var(--latin);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    color: var(--gold-bright);
+  }
+  .accent {
+    position: relative;
+    color: var(--gold-bright);
+    white-space: nowrap;
+  }
+  .accent::after {
+    content: "";
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    bottom: -0.08em;
+    height: 0.1em;
+    background: radial-gradient(ellipse at center, rgba(217, 184, 124, 0.9), transparent 72%);
+    border-radius: 50%;
+  }
+
+  .lede {
+    margin-top: 30px;
+    max-width: 34em;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--moon-dim);
+    letter-spacing: 0.04em;
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 42px; }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(20px, 3.4vw, 52px);
+    margin-top: 64px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+  }
+  .stat { position: relative; }
+  .stat + .stat { padding-left: clamp(20px, 3.4vw, 52px); border-left: 1px solid var(--line); }
+  .stat strong {
+    display: block;
+    font-family: var(--latin);
+    font-weight: 500;
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+    line-height: 1;
+    color: var(--moon);
+    letter-spacing: 0.02em;
+  }
+  .stat small {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--moon-faint);
+  }
+
+  /* Hero 产品图 */
+  .hero-figure { position: relative; min-width: 0; }
+  .hero-copy { min-width: 0; }
+  .product-frame { min-width: 0; }
+  .product-frame {
+    position: relative;
+    border-radius: 220px 220px 26px 26px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(160deg, #182047, #0b1026);
+    transform: translateZ(0);
+  }
+  .product-frame::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(217, 184, 124, 0.28);
+    border-radius: 208px 208px 16px 16px;
+    pointer-events: none;
+  }
+  .product-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(1.02) contrast(1.03);
+  }
+  .figure-tag {
+    position: absolute;
+    left: -18px;
+    bottom: 68px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 22px;
+    background: rgba(9, 13, 34, 0.82);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.8);
+  }
+  .figure-tag b { font-family: var(--serif); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.18em; }
+  .figure-tag span { font-size: 0.68rem; letter-spacing: 0.24em; color: var(--gold); }
+  .figure-dot {
+    position: absolute;
+    right: -10px;
+    top: 42px;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 1px solid rgba(217, 184, 124, 0.35);
+    display: grid;
+    place-items: center;
+    background: rgba(9, 13, 34, 0.6);
+    backdrop-filter: blur(10px);
+    animation: float 7s ease-in-out infinite;
+  }
+  .figure-dot span {
+    font-family: var(--latin);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    color: var(--gold-bright);
+    text-align: center;
+    line-height: 1.2;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  /* ---------- 滚动字带 ---------- */
+  .marquee {
+    border-block: 1px solid var(--line);
+    padding: 22px 0;
+    overflow: hidden;
+    background: rgba(11, 16, 38, 0.5);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 36s linear infinite;
+  }
+  .marquee-track span {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 0.95rem;
+    letter-spacing: 0.38em;
+    color: var(--moon-faint);
+    padding-inline: 26px;
+    white-space: nowrap;
+  }
+  .marquee-track span em {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-left: 6px;
+    background: var(--gold);
+    transform: rotate(45deg) translateY(-2px);
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- 通用 section ---------- */
+  .section { padding: clamp(84px, 11vw, 150px) 0; position: relative; }
+  .section-head { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 72px); align-items: end; margin-bottom: clamp(48px, 6vw, 84px); }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.7rem;
+    letter-spacing: 0.36em;
+    color: var(--gold);
+    margin-bottom: 22px;
+  }
+  .kicker b { font-family: var(--latin); font-weight: 400; font-size: 0.9rem; letter-spacing: 0.1em; }
+  .kicker::after { content: ""; width: 60px; height: 1px; background: var(--line-strong); }
+  h2.title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    line-height: 1.32;
+    letter-spacing: 0.04em;
+  }
+  h2.title em { font-family: var(--latin); font-style: italic; font-weight: 300; color: var(--gold-bright); }
+  .section-note { font-size: 0.92rem; font-weight: 300; color: var(--moon-dim); max-width: 30em; }
+
+  /* ---------- 亮点 ---------- */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 18px;
+  }
+  .card {
+    position: relative;
+    grid-column: span 4;
+    padding: 34px 30px 32px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(22, 30, 68, 0.62), rgba(10, 15, 37, 0.5));
+    overflow: hidden;
+    transition: border-color 0.5s var(--ease), transform 0.5s var(--ease), background 0.5s;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(420px 260px at var(--mx, 50%) var(--my, 0%), rgba(217, 184, 124, 0.13), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .card:hover { transform: translateY(-6px); border-color: rgba(217, 184, 124, 0.4); }
+  .card:hover::before { opacity: 1; }
+  .card.wide { grid-column: span 6; }
+  .card .num {
+    font-family: var(--latin);
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+  .card h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.28rem;
+    letter-spacing: 0.06em;
+    margin: 20px 0 12px;
+  }
+  .card p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--moon-dim);
+    letter-spacing: 0.02em;
+  }
+  .card .glyph {
+    position: absolute;
+    right: 18px;
+    bottom: -24px;
+    font-family: var(--latin);
+    font-size: 7rem;
+    line-height: 1;
+    color: rgba(246, 239, 223, 0.045);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ---------- 档位 ---------- */
+  .modes { border-top: 1px solid var(--line); }
+  .modes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: clamp(40px, 6vw, 100px);
+    align-items: center;
+  }
+  .tabs { display: flex; gap: 10px; margin: 36px 0 28px; flex-wrap: wrap; }
+  .tab {
+    padding: 12px 26px;
+    border-radius: 100px;
+    border: 1px solid var(--line-strong);
+    font-size: 0.84rem;
+    letter-spacing: 0.16em;
+    color: var(--moon-dim);
+    transition: all 0.4s var(--ease);
+  }
+  .tab[aria-selected="true"] {
+    background: var(--moon);
+    color: var(--ink);
+    border-color: var(--moon);
+    box-shadow: 0 8px 30px -10px rgba(246, 239, 223, 0.4);
+  }
+  .mode-copy { min-height: 96px; }
+  .mode-copy h3 {
+    font-family: var(--latin);
+    font-size: 2.4rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--gold-bright);
+    line-height: 1.1;
+  }
+  .mode-copy h3 small { font-family: var(--serif); font-size: 0.95rem; letter-spacing: 0.2em; color: var(--moon); margin-left: 12px; }
+  .mode-copy p { margin-top: 12px; font-size: 0.9rem; font-weight: 300; color: var(--moon-dim); max-width: 26em; }
+
+  .jet-stage {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background:
+      radial-gradient(60% 70% at 50% 0%, rgba(217, 184, 124, 0.1), transparent 70%),
+      linear-gradient(180deg, rgba(18, 25, 58, 0.72), rgba(7, 11, 30, 0.9));
+    padding: 36px 30px 26px;
+    overflow: hidden;
+  }
+  .jet-nozzle {
+    width: 46px;
+    height: 74px;
+    margin-inline: auto;
+    border-radius: 8px 8px 24px 24px;
+    background: linear-gradient(180deg, #e9d7ad, #b9975f 70%, #8c6f3e);
+    box-shadow: 0 0 40px rgba(217, 184, 124, 0.35);
+    position: relative;
+    z-index: 2;
+  }
+  .jet-nozzle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    width: 6px;
+    height: 16px;
+    transform: translateX(-50%);
+    border-radius: 0 0 6px 6px;
+    background: linear-gradient(var(--gold-bright), transparent);
+  }
+  .jet-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 7px;
+    height: 230px;
+    margin-top: 18px;
+    mask-image: linear-gradient(180deg, #000 72%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+  }
+  .jet-bars i {
+    display: block;
+    width: 9px;
+    height: 100%;
+    border-radius: 8px;
+    transform-origin: bottom;
+    background: linear-gradient(180deg, rgba(246, 239, 223, 0.85), rgba(217, 184, 124, 0.35) 55%, rgba(217, 184, 124, 0));
+    animation: jet 2s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.14s);
+  }
+  @keyframes jet {
+    from { transform: scaleY(calc(var(--h) * 0.52)); opacity: 0.55; }
+    to   { transform: scaleY(var(--h)); opacity: 1; }
+  }
+  .jet-stage[data-mode="gentle"]   { --h: 0.42; --dur: 3s; }
+  .jet-stage[data-mode="standard"] { --h: 0.72; --dur: 1.9s; }
+  .jet-stage[data-mode="strong"]   { --h: 1;    --dur: 1.1s; }
+  .jet-stage .jet-bars i { animation-duration: var(--dur, 2s); }
+  .jet-floor {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 0.64rem;
+    letter-spacing: 0.28em;
+    color: var(--moon-faint);
+  }
+  .jet-floor b { font-family: var(--latin); font-size: 1.05rem; font-weight: 500; color: var(--gold-bright); letter-spacing: 0.08em; }
+
+  /* ---------- 细节 ---------- */
+  .detail { border-top: 1px solid var(--line); }
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .detail-media { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid var(--line-strong); }
+  .detail-media img { width: 100%; aspect-ratio: 4 / 3.1; object-fit: cover; }
+  .detail-media .stamp {
+    position: absolute;
+    left: 22px;
+    bottom: 22px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: rgba(7, 11, 30, 0.78);
+    border: 1px solid var(--line-strong);
+    backdrop-filter: blur(12px);
+  }
+  .detail-media .stamp b { display: block; font-family: var(--latin); font-size: 1.5rem; color: var(--gold-bright); line-height: 1; }
+  .detail-media .stamp span { font-size: 0.66rem; letter-spacing: 0.24em; color: var(--moon-faint); }
+  .detail-list { list-style: none; margin-top: 36px; }
+  .detail-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .detail-list li:last-child { border-bottom: 1px solid var(--line); }
+  .detail-list .dot {
+    width: 7px;
+    height: 7px;
+    margin-top: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px rgba(217, 184, 124, 0.8);
+  }
+  .detail-list h4 { font-family: var(--serif); font-weight: 500; font-size: 1rem; letter-spacing: 0.06em; }
+  .detail-list p { font-size: 0.84rem; font-weight: 300; color: var(--moon-dim); margin-top: 3px; }
+
+  /* ---------- 参数 ---------- */
+  .spec { border-top: 1px solid var(--line); }
+  .spec-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: clamp(28px, 5vw, 80px); }
+  table.spec-table { width: 100%; border-collapse: collapse; }
+  table.spec-table tr { border-bottom: 1px solid var(--line); }
+  table.spec-table tr:first-child { border-top: 1px solid var(--line); }
+  table.spec-table th, table.spec-table td { padding: 18px 4px; text-align: left; vertical-align: baseline; }
+  table.spec-table th {
+    font-weight: 400;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--moon-faint);
+    width: 34%;
+  }
+  table.spec-table td { font-size: 0.95rem; letter-spacing: 0.04em; color: var(--moon); }
+  table.spec-table td em { font-family: var(--latin); font-style: normal; font-size: 1.15rem; color: var(--gold-bright); }
+
+  /* ---------- 三步 ---------- */
+  .steps { border-top: 1px solid var(--line); }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .step {
+    position: relative;
+    padding: 46px clamp(18px, 3vw, 42px) 34px;
+    border-left: 1px solid var(--line);
+  }
+  .step:last-child { border-right: 1px solid var(--line); }
+  .step .big {
+    font-family: var(--latin);
+    font-size: clamp(4rem, 7vw, 6rem);
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(217, 184, 124, 0.45);
+    letter-spacing: -0.02em;
+  }
+  .step h3 { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; letter-spacing: 0.16em; margin: 26px 0 10px; }
+  .step p { font-size: 0.86rem; font-weight: 300; color: var(--moon-dim); }
+
+  /* ---------- 口碑 ---------- */
+  .voices { border-top: 1px solid var(--line); }
+  .voices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .voice {
+    padding: 36px 30px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(22, 30, 68, 0.4), rgba(10, 15, 37, 0.3));
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    transition: transform 0.5s var(--ease), border-color 0.5s;
+  }
+  .voice:nth-child(2) { transform: translateY(-18px); }
+  .voice:hover { border-color: rgba(217, 184, 124, 0.35); }
+  .voice:nth-child(2):hover { transform: translateY(-24px); }
+  .voice .mark { font-family: var(--latin); font-size: 2.6rem; line-height: 0.6; color: var(--gold); opacity: 0.7; }
+  .voice p { font-family: var(--serif); font-weight: 300; font-size: 0.98rem; line-height: 1.9; letter-spacing: 0.03em; flex: 1; }
+  .voice .who { display: flex; align-items: center; gap: 12px; }
+  .voice .who i {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: radial-gradient(circle at 35% 30%, #2a3467, #0d1330);
+    flex: none;
+  }
+  .voice .who b { display: block; font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em; }
+  .voice .who span { font-size: 0.68rem; color: var(--moon-faint); letter-spacing: 0.12em; }
+
+  /* ---------- 购买 ---------- */
+  .buy {
+    position: relative;
+    border-top: 1px solid var(--line);
+    overflow: hidden;
+    text-align: center;
+  }
+  .buy-moon {
+    position: absolute;
+    left: 50%;
+    bottom: -42%;
+    width: min(920px, 110vw);
+    transform: translateX(-50%);
+    opacity: 0.16;
+    pointer-events: none;
+    filter: blur(2px);
+  }
+  .buy-inner { position: relative; z-index: 2; max-width: 780px; margin-inline: auto; }
+  .buy .kicker { justify-content: center; }
+  .buy h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+  }
+  .price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 16px;
+    margin: 34px 0 8px;
+  }
+  .price .now {
+    font-family: var(--latin);
+    font-size: clamp(3.4rem, 7vw, 5rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--gold-bright);
+    letter-spacing: -0.01em;
+  }
+  .price .now small { font-size: 0.34em; letter-spacing: 0.1em; margin-right: 4px; vertical-align: 0.9em; }
+  .price .was { font-size: 1rem; color: var(--moon-faint); text-decoration: line-through; letter-spacing: 0.06em; }
+  .buy .sub { font-size: 0.82rem; letter-spacing: 0.18em; color: var(--moon-dim); }
+  .buy-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 40px 0 36px; }
+  .bundle {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .bundle span {
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    color: var(--moon-dim);
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+  }
+  .promise { margin-top: 26px; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--moon-faint); }
+
+  /* ---------- 页脚 ---------- */
+  footer { border-top: 1px solid var(--line); padding: 48px 0 40px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .foot .brand-text b { font-size: 0.9rem; }
+  .foot nav { display: flex; gap: 28px; font-size: 0.76rem; letter-spacing: 0.16em; color: var(--moon-faint); }
+  .foot nav a:hover { color: var(--gold-bright); }
+  .copyright { font-size: 0.7rem; letter-spacing: 0.14em; color: rgba(246, 239, 223, 0.3); }
+
+  /* ---------- 动效 ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 1080px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    .hero-figure { max-width: 460px; }
+    .moon { opacity: 0.55; width: 78vmin; right: -18vmin; }
+    .section-head { grid-template-columns: 1fr; align-items: start; gap: 20px; }
+    .card { grid-column: span 6; }
+    .card.wide { grid-column: span 6; }
+    .detail-grid, .modes-grid { grid-template-columns: 1fr; }
+    .spec-grid { grid-template-columns: 1fr; }
+    .voices-grid { grid-template-columns: 1fr; gap: 16px; }
+    .voice:nth-child(2) { transform: none; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .step { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .step:last-child { border-bottom: none; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: calc(100% - 36px); }
+    .hero { padding-top: 118px; }
+    .card, .card.wide { grid-column: span 12; }
+    .stats { gap: 18px; }
+    .stat + .stat { padding-left: 18px; }
+    .stat strong { font-size: 1.5rem; }
+    .stat small { font-size: 0.62rem; letter-spacing: 0.14em; }
+    .figure-tag { left: 8px; bottom: 24px; }
+    .figure-dot { width: 74px; height: 74px; right: 4px; }
+    .foot { flex-direction: column; align-items: flex-start; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .btn { width: 100%; padding-inline: 20px; }
+    .buy-actions .btn { width: 100%; }
+    .modes-grid { gap: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="月儿弯弯 洁牙器">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M74 8a42 42 0 1 0 0 84A34 34 0 1 1 74 8Z" fill="#e9d7ad"/>
+      </svg>
+      <span class="brand-text">
+        <b>月儿弯弯</b>
+        <span>Crescent Dental</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#why">产品亮点</a>
+      <a href="#modes">水压档位</a>
+      <a href="#spec">技术参数</a>
+      <a href="#voices">真实口碑</a>
+    </nav>
+    <a class="nav-cta" href="#buy">立即选购</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <svg class="moon" id="moon" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="moonGrad" cx="36%" cy="28%" r="82%">
+          <stop offset="0%" stop-color="#fff9ea"/>
+          <stop offset="52%" stop-color="#eeddb8"/>
+          <stop offset="100%" stop-color="#b3915c"/>
+        </radialGradient>
+      </defs>
+      <path d="M112 14a86 86 0 1 0 0 172 66 66 0 1 1 0-172Z" fill="url(#moonGrad)"/>
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">NEW MOON · 2026 新月系列</p>
+        <h1 class="headline reveal" style="--d:.08s">
+          <span class="row">把月光，</span>
+          <span class="row">冲刷进每一道</span>
+          <span class="row"><em>Crescent</em> <span class="accent">齿缝</span>。</span>
+        </h1>
+        <p class="lede reveal" style="--d:.16s">
+          月儿弯弯洁牙器 · M1。0.6mm 弯月脉冲水柱，三档水压记忆，IPX7 全身防水，
+          30 天续航。三分钟，完成一次专业级的口腔清洁。
+        </p>
+        <div class="hero-actions reveal" style="--d:.24s">
+          <a class="btn btn-primary" href="#buy">立即选购 · ¥399</a>
+          <a class="btn btn-ghost" href="#why">了解亮点</a>
+        </div>
+        <div class="stats reveal" style="--d:.32s">
+          <div class="stat">
+            <strong><span data-count="1400">1400</span></strong>
+            <small>次 / 分钟 脉冲</small>
+          </div>
+          <div class="stat">
+            <strong>0.6<em style="font-family:var(--latin);font-style:normal">mm</em></strong>
+            <small>水柱直径</small>
+          </div>
+          <div class="stat">
+            <strong>IPX7</strong>
+            <small>全身防水</small>
+          </div>
+          <div class="stat">
+            <strong>30<em style="font-family:var(--latin);font-style:normal">天</em></strong>
+            <small>续航时间</small>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-figure reveal" style="--d:.18s">
+        <div class="product-frame" id="heroFrame">
+          <img
+            src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=A%20premium%20portable%20water%20flosser%20dental%20irrigator%2C%20slim%20cylindrical%20matte%20midnight-navy%20body%2C%20brushed%20champagne-gold%20ring%20and%20delicate%20crescent-moon%20engraving%2C%20standing%20on%20a%20dark%20reflective%20surface%20with%20soft%20mist%2C%20cool%20silver%20moonlight%20rim%20lighting%2C%20deep%20indigo%20gradient%20background%2C%20floating%20water%20droplets%2C%20luxury%20minimalist%20product%20photography%2C%20ultra%20detailed&image_size=portrait_4_3"
+            alt="月儿弯弯 M1 洁牙器 · 月夜蓝配色" loading="eager" />
+        </div>
+        <div class="figure-tag">
+          <span>M1 · MOONBLUE</span>
+          <b>月夜蓝 / 月光银</b>
+        </div>
+        <div class="figure-dot"><span>1400<br>PULSES</span></div>
+      </figure>
+    </div>
+
+
+  </section>
+
+  <!-- 字带 -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>深层清洁 <em></em></span>
+      <span>温和护龈 <em></em></span>
+      <span>45dB 静音 <em></em></span>
+      <span>磁吸快充 <em></em></span>
+      <span>30 天续航 <em></em></span>
+      <span>整机可水洗 <em></em></span>
+      <span>深层清洁 <em></em></span>
+      <span>温和护龈 <em></em></span>
+      <span>45dB 静音 <em></em></span>
+      <span>磁吸快充 <em></em></span>
+      <span>30 天续航 <em></em></span>
+      <span>整机可水洗 <em></em></span>
+    </div>
+  </div>
+
+  <!-- 亮点 -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="kicker"><b>01</b> WHY CRESCENT</p>
+          <h2 class="title">为齿缝而生<br>的一条<em>弧线</em>。</h2>
+        </div>
+        <p class="section-note reveal" style="--d:.1s">
+          我们拆掉了传统水牙线的直线喷嘴，改用一道向内的弯月收束结构。
+          水流因此更细、更聚、更听话——冲得进 0.6mm 的齿缝，也冲不散你的耐心。
+        </p>
+      </div>
+
+      <div class="features">
+        <article class="card wide reveal">
+          <span class="num">01 / NOZZLE</span>
+          <h3>弯月导流喷嘴</h3>
+          <p>仿新月弧线的内收结构，让 1.2mm 水流收束至 0.6mm。冲力集中，不溅不散，刚好抵达牙龈沟的深处。</p>
+          <span class="glyph">⌒</span>
+        </article>
+        <article class="card wide reveal" style="--d:.08s">
+          <span class="num">02 / MEMORY</span>
+          <h3>三档水压 · 记忆你的习惯</h3>
+          <p>轻柔 45psi、标准 90psi、强劲 120psi。关机再开，自动回到你上一次的档位，不必每天重新选择。</p>
+          <span class="glyph">III</span>
+        </article>
+        <article class="card reveal" style="--d:.04s">
+          <span class="num">03 / POWER</span>
+          <h3>30 天续航</h3>
+          <p>磁吸触点快充 2 小时，每天早晚各一次，也足够用满一整月。</p>
+          <span class="glyph">30</span>
+        </article>
+        <article class="card reveal" style="--d:.1s">
+          <span class="num">04 / WATERPROOF</span>
+          <h3>IPX7 全身防水</h3>
+          <p>整机可冲洗，淋浴时也能安心使用。无开孔磁吸设计，进水更无从谈起。</p>
+          <span class="glyph">≈</span>
+        </article>
+        <article class="card reveal" style="--d:.16s">
+          <span class="num">05 / QUIET</span>
+          <h3>45dB 静音脉冲</h3>
+          <p>深夜洗漱、合租生活、还有熟睡的家人，都不必被打扰。</p>
+          <span class="glyph">◡</span>
+        </article>
+        <article class="card wide reveal" style="--d:.06s">
+          <span class="num">06 / TANK</span>
+          <h3>200ml 可视化水箱</h3>
+          <p>一次注水，刚好完成一次全口清洁。水位看得见，再也不用凭感觉加水。</p>
+          <span class="glyph">200</span>
+        </article>
+        <article class="card wide reveal" style="--d:.12s">
+          <span class="num">07 / GRIP</span>
+          <h3>硅胶防滑握柄</h3>
+          <p>湿手也握得稳，218g 的机身，长时间冲洗手腕也不会发酸。</p>
+          <span class="glyph">Ⅲ</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 档位 -->
+  <section class="section modes" id="modes">
+    <div class="wrap modes-grid">
+      <div class="reveal">
+        <p class="kicker"><b>02</b> THREE MODES</p>
+        <h2 class="title">刚刚好的力道，<br>由你<em>按下</em>。</h2>
+        <div class="tabs" role="tablist" aria-label="水压档位">
+          <button class="tab" role="tab" aria-selected="true" data-mode="gentle" data-psi="45" data-title="轻柔档" data-desc="初次使用、牙龈敏感期，或餐后轻度清洁。水线柔和，几乎无感。">轻柔 45psi</button>
+          <button class="tab" role="tab" aria-selected="false" data-mode="standard" data-psi="90" data-title="标准档" data-desc="每日早晚的常规清洁，冲走牙缝间的食物残渣与软垢。">标准 90psi</button>
+          <button class="tab" role="tab" aria-selected="false" data-mode="strong" data-psi="120" data-title="强劲档" data-desc="深度冲洗、正畸人群与易塞牙体质，水线更有力但不失准度。">强劲 120psi</button>
+        </div>
+        <div class="mode-copy" id="modeCopy" aria-live="polite">
+          <h3><span id="modePsi">45</span><small id="modeUnit">PSI</small><small id="modeTitle">轻柔档</small></h3>
+          <p id="modeDesc">初次使用、牙龈敏感期，或餐后轻度清洁。水线柔和，几乎无感。</p>
+        </div>
+      </div>
+
+      <div class="jet-stage reveal" id="jetStage" data-mode="gentle" style="--d:.1s">
+        <div class="jet-nozzle" aria-hidden="true"></div>
+        <div class="jet-bars" aria-hidden="true">
+          <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>
+          <i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i>
+          <i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i>
+          <i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i>
+          <i style="--i:12"></i><i style="--i:13"></i>
+        </div>
+        <div class="jet-floor">
+          <span>WATER PRESSURE</span>
+          <b><span id="floorPsi">45</span> psi</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 细节 -->
+  <section class="section detail">
+    <div class="wrap detail-grid">
+      <div class="detail-media reveal">
+        <img
+          src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Extreme%20macro%20of%20a%20dental%20water%20flosser%20nozzle%20tip%20emitting%20a%20precise%20thin%20jet%20of%20water%2C%20cool%20silver%20moonlight%20rim%20light%2C%20water%20droplets%20frozen%20mid-air%2C%20deep%20midnight-blue%20background%2C%20high-end%20product%20photography%2C%20cinematic&image_size=landscape_4_3"
+          alt="弯月喷嘴出水特写" loading="lazy" />
+        <div class="stamp">
+          <b>0.6mm</b>
+          <span>FOCUSED JET</span>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <p class="kicker"><b>03</b> IN THE DETAILS</p>
+        <h2 class="title">看得见的<em>细节</em>，<br>才敢放进嘴里。</h2>
+        <ul class="detail-list">
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <h4>医用级不锈钢喷嘴</h4>
+              <p>可 360° 旋转，贴合每一颗牙的角度，更换只需一秒。</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <h4>隐藏式注水口</h4>
+              <p>单手开合，注水更快；合上后与机身齐平，不藏污。</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <h4>底部磁吸充电</h4>
+              <p>机身上没有一个充电开孔，防水与美观同时成立。</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <h4>低温静音马达</h4>
+              <p>脉冲稳、发热低，连续使用三分钟依旧安静。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 参数 -->
+  <section class="section spec" id="spec">
+    <div class="wrap spec-grid">
+      <div class="reveal">
+        <p class="kicker"><b>04</b> SPECIFICATIONS</p>
+        <h2 class="title">技术<em>参数</em></h2>
+        <p class="section-note" style="margin-top:22px">
+          每一项参数都不是为了好看，而是为了你每天那三分钟。
+        </p>
+      </div>
+      <table class="spec-table reveal" style="--d:.1s">
+        <tbody>
+          <tr><th>产品型号</th><td>月儿弯弯 M1 · Crescent M1</td></tr>
+          <tr><th>脉冲频率</th><td><em>1400</em> 次 / 分钟</td></tr>
+          <tr><th>水压范围</th><td><em>20 – 120</em> psi（三档可调）</td></tr>
+          <tr><th>水箱容量</th><td><em>200</em> ml 可视化水箱</td></tr>
+          <tr><th>防水等级</th><td>IPX7 全身防水</td></tr>
+          <tr><th>充电方式</th><td>磁吸触点 · USB-C 输入</td></tr>
+          <tr><th>充电时长</th><td>约 <em>2</em> 小时 / 续航约 30 天</td></tr>
+          <tr><th>工作噪音</th><td>≤ 45 dB</td></tr>
+          <tr><th>整机净重</th><td><em>218</em> g</td></tr>
+          <tr><th>可选配色</th><td>月夜蓝 · 月光银 · 樱雾粉</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 三步 -->
+  <section class="section steps">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="kicker"><b>05</b> HOW TO USE</p>
+          <h2 class="title">三分钟，<br>三<em>步</em>。</h2>
+        </div>
+        <p class="section-note reveal" style="--d:.08s">
+          第一次使用，请从轻柔档开始，让牙龈慢慢适应。轻微出血通常是正常的，持续一周仍未缓解请暂停使用并咨询牙医。
+        </p>
+      </div>
+      <div class="steps-grid">
+        <div class="step reveal">
+          <div class="big">01</div>
+          <h3>注 水</h3>
+          <p>打开隐藏式水箱盖，注入温水至 200ml 刻度线。冬天用温水，牙龈更舒服。</p>
+        </div>
+        <div class="step reveal" style="--d:.1s">
+          <div class="big">02</div>
+          <h3>含 嘴</h3>
+          <p>装入喷嘴，身体前倾俯向水槽，喷嘴贴近牙龈线呈 90°，微微闭唇防止飞溅。</p>
+        </div>
+        <div class="step reveal" style="--d:.2s">
+          <div class="big">03</div>
+          <h3>缓 移</h3>
+          <p>沿牙龈线缓慢移动，每颗牙停留约 2 秒，全口清洁约 3 分钟即告完成。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 口碑 -->
+  <section class="section voices" id="voices">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="kicker"><b>06</b> VOICES</p>
+          <h2 class="title">用过的人，<br>这样<em>说</em>。</h2>
+        </div>
+      </div>
+      <div class="voices-grid">
+        <article class="voice reveal">
+          <div class="mark">“</div>
+          <p>第一次用水牙线，轻柔档完全没有出血，牙缝干净得不像自己的牙。现在不冲一下都睡不着。</p>
+          <div class="who">
+            <i aria-hidden="true"></i>
+            <div><b>林女士</b><span>敏感牙龈 · 使用 3 个月</span></div>
+          </div>
+        </article>
+        <article class="voice reveal" style="--d:.1s">
+          <div class="mark">“</div>
+          <p>出差带着走，磁吸线比想象中小很多，充一次用了快一个月，酒店里也照样用。</p>
+          <div class="who">
+            <i aria-hidden="true"></i>
+            <div><b>陈先生</b><span>常旅客 · 使用 6 个月</span></div>
+          </div>
+        </article>
+        <article class="voice reveal" style="--d:.2s">
+          <div class="mark">“</div>
+          <p>夜里用也不吵，比电动牙刷安静多了。水箱刚好一次用完，不用中途加水，这点很贴心。</p>
+          <div class="who">
+            <i aria-hidden="true"></i>
+            <div><b>周同学</b><span>合租生活 · 使用 2 个月</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 购买 -->
+  <section class="section buy" id="buy">
+    <svg class="buy-moon" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M112 14a86 86 0 1 0 0 172 66 66 0 1 1 0-172Z" fill="#e9d7ad"/>
+    </svg>
+    <div class="wrap buy-inner">
+      <p class="kicker reveal"><b>07</b> BRING THE MOON HOME</p>
+      <h2 class="reveal" style="--d:.06s">把这一弯月光，<br>带回你的洗漱台。</h2>
+      <div class="price reveal" style="--d:.12s">
+        <span class="now"><small>¥</small>399</span>
+        <span class="was">¥499</span>
+      </div>
+      <p class="sub reveal" style="--d:.18s">首发礼盒价 · 含 4 支替换喷嘴</p>
+      <div class="buy-actions reveal" style="--d:.24s">
+        <a class="btn btn-primary" href="#top">立即购买</a>
+        <a class="btn btn-ghost" href="#spec">查看完整参数</a>
+      </div>
+      <div class="bundle reveal" style="--d:.3s">
+        <span>主机 × 1</span>
+        <span>标准喷嘴 × 4</span>
+        <span>磁吸充电线 × 1</span>
+        <span>旅行收纳袋 × 1</span>
+        <span>说明书 × 1</span>
+      </div>
+      <p class="promise reveal" style="--d:.36s">顺丰包邮 · 7 天无理由 · 1 年质保</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true" style="width:24px;height:24px">
+        <path d="M74 8a42 42 0 1 0 0 84A34 34 0 1 1 74 8Z" fill="#e9d7ad"/>
+      </svg>
+      <span class="brand-text">
+        <b>月儿弯弯</b>
+        <span>Crescent Dental · 新月口腔护理</span>
+      </span>
+    </div>
+    <nav aria-label="页脚导航">
+      <a href="#why">产品亮点</a>
+      <a href="#modes">水压档位</a>
+      <a href="#spec">技术参数</a>
+      <a href="#voices">真实口碑</a>
+    </nav>
+    <p class="copyright">© <span id="year">2026</span> 月儿弯弯 · 保留所有权利</p>
+  </div>
+</footer>
+
+<script>
+  // 年份
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 导航滚动状态
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 滚动入场
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('in'));
+  }
+
+  // 数字滚动
+  const counters = document.querySelectorAll('[data-count]');
+  const animateCount = (el) => {
+    const target = parseInt(el.dataset.count, 10);
+    const dur = 1400;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window) {
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          cio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => cio.observe(el));
+  }
+
+  // 档位切换
+  const tabs = document.querySelectorAll('.tab');
+  const stage = document.getElementById('jetStage');
+  const psi = document.getElementById('modePsi');
+  const floorPsi = document.getElementById('floorPsi');
+  const titleEl = document.getElementById('modeTitle');
+  const descEl = document.getElementById('modeDesc');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+      tab.setAttribute('aria-selected', 'true');
+      stage.dataset.mode = tab.dataset.mode;
+      psi.textContent = tab.dataset.psi;
+      floorPsi.textContent = tab.dataset.psi;
+      titleEl.textContent = tab.dataset.title;
+      descEl.textContent = tab.dataset.desc;
+    });
+  });
+
+  // 月亮与产品图视差
+  const moon = document.getElementById('moon');
+  const frame = document.getElementById('heroFrame');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine && !reduced) {
+    let raf = null, tx = 0, ty = 0;
+    window.addEventListener('mousemove', (e) => {
+      tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        moon.style.transform = `translate3d(${tx * 18}px, ${ty * 14}px, 0)`;
+        frame.style.transform = `translate3d(${tx * -8}px, ${ty * -6}px, 0)`;
+        raf = null;
+      });
+    }, { passive: true });
+  }
+
+  // 卡片光斑跟随
+  document.querySelectorAll('.card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+</script>
+</body>
+</html>
